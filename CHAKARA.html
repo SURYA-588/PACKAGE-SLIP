@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Packing Slip Pro</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+#output {
+  margin-top: 20px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.header img {
+  height: 55px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #1f3c88;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== INPUTS ===== */
+.input-group {
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+}
+
+label {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+textarea {
+  height: auto;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.value-textarea {
+  min-height: 100px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 10px 14px;
+  margin: 5px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add { background: #007bff; color: white; }
+.remove { background: #dc3545; color: white; }
+.generate { background: #ff7a18; color: white; }
+.pdf { background: #28a745; color: white; }
+
+/* ===== PAGE CONTAINER ===== */
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: 0;
+  padding: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+  box-sizing: border-box;
+  page-break-after: always;
+  page-break-inside: avoid;
+  break-after: page;
+}
+
+/* ===== SLIP ===== */
+.slip {
+  flex: 1;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid black;
+}
+
+.slip table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 98%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin: auto;
+}
+
+td {
+  border: 2px solid black;
+  padding: 3px;
+  vertical-align: top;
+}
+
+.header-row {
+  height: auto;
+}
+
+.header-row td {
+  padding: 2px;
+}
+
+.title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.package {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.label {
+  font-weight: bold;
+  width: 30%;
+  font-size: 10px;
+}
+
+.value {
+  width: 70%;
+  font-size: 10px;
+}
+
+/* ===== OUTPUT ===== */
+#output {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* PRINT STYLES */
+@page {
+  size: A4;
+  margin: 0;
+  padding: 0;
+}
+
+@media print {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    width: 210mm;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .card {
+    display: none !important;
+  }
+  
+  .header {
+    display: none !important;
+  }
+  
+  #output {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+    box-sizing: border-box;
+  }
+  
+  .slip {
+    flex: 1;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: 2px solid black;
+  }
+  
+  table {
+    width: 98%;
+    font-size: 11px;
+  }
+  
+  td {
+    border: 2px solid black;
+    padding: 2px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <img src="download.jpg">
+  <h2>Packing Slip System</h2>
+</div>
+
+<div class="card">
+
+<h3>Enter Details</h3>
+
+<div id="fields"></div>
+
+<button class="add" onclick="addField()">+ Add Field</button>
+
+<br><br>
+
+<label>Total Slips</label>
+<input id="total" type="number" placeholder="e.g. 129">
+
+<br>
+
+<button class="generate" onclick="generate()">Generate</button>
+<button class="pdf" onclick="downloadPDF()">Download PDF</button>
+
+</div>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+// ===== ADD FIELD =====
+function addField(name="", value="") {
+  const div = document.createElement("div");
+  div.className = "input-group";
+
+  div.innerHTML = `
+    <label>Heading</label>
+    <input class="heading" value="${name}" placeholder="Heading">
+
+    <label>Value (supports up to 5000+ characters)</label>
+    <textarea class="valueInput value-textarea" placeholder="Enter value here...">${value}</textarea>
+
+    <button class="remove" onclick="this.parentElement.remove()">Remove</button>
+  `;
+
+  document.getElementById("fields").appendChild(div);
+}
+
+// ===== DEFAULT FIELDS =====
+addField("SA INVOICE NO", "");
+addField("PO NO", "");
+addField("PART CODE", "");
+addField("PO LINE", "");
+addField("PO QTY", "");
+addField("TOTAL CT QTY", ""); // ✅ Fully dynamic now
+
+// ===== GENERATE =====
+function generate() {
+
+  const total = parseInt(document.getElementById("total").value);
+  if (isNaN(total) || total <= 0) {
+    alert("Please enter a valid number of slips");
+    return;
+  }
+
+  const headings = document.querySelectorAll(".heading");
+  const values = document.querySelectorAll(".valueInput");
+
+  let rowsHTML = "";
+  for(let i=0;i<headings.length;i++){
+    const valueText = values[i].value.replace(/\n/g, "<br>");
+    rowsHTML += `
+      <tr>
+        <td class="label">${headings[i].value}</td>
+        <td colspan="2" class="value" style="word-wrap: break-word; white-space: pre-wrap;">${valueText}</td>
+      </tr>
+    `;
+  }
+
+  let output = "";
+  let slipCount = 0;
+  let pageOutput = "";
+  const slipsPerPage = 5;
+
+  for (let i = 1; i <= total; i++) {
+    // Create slip
+    const slip = `<div class="slip">
+      <table>
+        <tr class="header-row">
+          <td><img src="download.jpg" height="45"></td>
+          <td class="title">PACKING SLIP</td>
+          <td class="package">PACKAGE:<br>${i} / ${total}</td>
+        </tr>
+        ${rowsHTML}
+      </table>
+    </div>`;
+
+    pageOutput += slip;
+    slipCount++;
+
+    // Check if page is full or it's the last slip
+    if (slipCount === slipsPerPage || i === total) {
+      // If page is not full, add empty slots to complete the page
+      if (slipCount < slipsPerPage) {
+        const emptySlots = slipsPerPage - slipCount;
+        for (let e = 0; e < emptySlots; e++) {
+          pageOutput += `<div class="slip"></div>`;
+        }
+      }
+
+      // Wrap in page container
+      output += `<div class="page">${pageOutput}</div>`;
+      pageOutput = "";
+      slipCount = 0;
+    }
+  }
+
+  document.getElementById("output").innerHTML = output;
+}
+
+// ===== PDF =====
+function downloadPDF() {
+  const element = document.getElementById("output");
+  if (!element || element.innerHTML.trim() === "") {
+    alert("Please generate slips first");
+    return;
+  }
+
+  html2pdf().set({
+    margin: 0,
+    filename: "packing_slips.pdf",
+    image: { type: "jpeg", quality: 0.7 },
+    html2canvas: {
+      scale: 1.2,
+      useCORS: true,
+      letterRendering: false,
+      logging: false
+    },
+    jsPDF: {
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait"
+    },
+    pagebreak: { mode: "css" }
+  }).from(element).save();
+}
+
+</script>
+
+</body>
+</html>
